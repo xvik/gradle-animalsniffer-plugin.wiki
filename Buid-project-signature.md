@@ -118,7 +118,7 @@ Task has the same configuration methods as configuration closure described above
 
 ## Review signature
 
-You may use `SignatureInfoTask` to "see" generated signature content:
+You may use [SignatureInfoTask](https://github.com/xvik/gradle-animalsniffer-plugin/wiki/View-signature-content) to see generated signature content:
 
 ```groovy
 animalsnifferSignature {
