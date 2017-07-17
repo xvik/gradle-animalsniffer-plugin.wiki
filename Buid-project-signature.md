@@ -54,7 +54,7 @@ will work around this by adding plugin jar as files with custom exclusion (to ex
 Most likely, you will never notice this, as it should be transparent to the end user. It's mentioned just in case
 if you look info logs (`-i` gradle option) and note warning message about this.
 
-# Signature customization
+## Signature customization
 
 You may exclude packages from signature:
 
@@ -84,7 +84,7 @@ Both methods may be called multiple times. Multiple packages may be configured a
 include 'com.mycompany.somepkg.*', 'com.mycompany.somepkg2.*'
 ```
 
-# Signature name
+## Signature name
 
 To configure signature name use:
 
@@ -116,7 +116,7 @@ task sig(type: ru.vyarus.gradle.plugin.animalsniffer.signature.BuildSignatureTas
 
 Task has the same configuration methods as configuration closure described above.
 
-# Review signature
+## Review signature
 
 You may use `SignatureInfoTask` to "see" generated signature content:
 
@@ -131,7 +131,7 @@ task printSignature(type: ru.vyarus.gradle.plugin.animalsniffer.info.SignatureIn
 }
 ```
 
-# Configuration
+## Configuration
 
 `animalsnifferConfiguration` closure methods and properties:
 
