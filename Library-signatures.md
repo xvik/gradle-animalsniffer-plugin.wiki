@@ -145,3 +145,51 @@ For example, if you want to check with both jdk and android and need to use libr
 
 Another caveat is possible [signature build conflict](https://github.com/xvik/gradle-animalsniffer-plugin/wiki/Check-task-performance#known-issues). In this case custom build tasks would also help.
 
+## Configuration
+
+### Jar exclude
+
+As shown above, you need to exclude jars, covered with library signatures.
+
+```groovy
+animalsniffer {
+    excludeJars 'slf4j-*'
+}
+```
+
+Excluding occure on classpath jars. Jar files are matched without extension. Convention for classpath file names is `artifactId-version`.
+
+For example, slf4j jar would be `slf4j-api-1.5.3.jar`, but pattern would be matched with `slf4j-api-1.5.3`.
+
+Patterns are actually regular expressions, but in most cases this is not required and that's why '*' symbol is supported: it is replaced to '.+'. By definition above, `slf4j-.+` regexp will be used for matching.
+
+Many patterns could be declared:
+
+```groovy
+excludeJars 'slf4j-*', 'some-*'
+```
+
+Configuration method could be called multiple times (addition):
+
+```groovy
+excludeJars 'slf4j-*', 'some-*'
+excludeJars 'other-*'
+```
+
+Property may be configured directly, but it would override previous values:
+
+```groovy
+excludeJars = ['slf4j-*', 'some-*']
+```
+
+### Signatures
+
+Use `project.files()` to group multiple file sets (or specify separate files, url etc).
+
+```groovy
+animalsniffer {
+    signatures = files(configurations.signature, sig.outputs.files)
+}
+```
+
+Note that working with FileCollection allows evaluating files lazily. In the example above, `sig.outputs.files` files does not exist in the configuration time, but as it's a lazy collection, files being resolved corectly. Moreover using outputs puts implicit depdendecy on task. `project.files()` preserve laziness when merging multiple collections.
