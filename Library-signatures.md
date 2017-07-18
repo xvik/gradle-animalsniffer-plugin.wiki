@@ -184,7 +184,7 @@ excludeJars = ['slf4j-*', 'some-*']
 
 ### Signatures
 
-Use `project.files()` to group multiple file sets (or specify separate files, url etc).
+Use [project.files()](https://docs.gradle.org/current/javadoc/org/gradle/api/Project.html#files(java.lang.Object...)) to group multiple file sets (or specify separate files, url etc).
 
 ```groovy
 animalsniffer {
