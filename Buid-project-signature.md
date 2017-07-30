@@ -126,7 +126,7 @@ animalsnifferSignature {
 }
 
 task printSignature(type: ru.vyarus.gradle.plugin.animalsniffer.info.SignatureInfoTask) {
-    signature = tasks.animalsnifferSignature.outputs.files
+    signature = tasks.animalsnifferSignature.outputFiles
     depth = 1
 }
 ```
