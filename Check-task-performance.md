@@ -111,7 +111,7 @@ dependencies {
 }
 
 task printSignature(type: ru.vyarus.gradle.plugin.animalsniffer.info.SignatureInfoTask) {
-    signature = animalsnifferResourcesMain.outputs.files
+    signature = animalsnifferCacheMain.outputFiles
     depth = 1
 }
 ```
