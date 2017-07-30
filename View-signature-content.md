@@ -52,7 +52,7 @@ If you want to see alphabetical packages order, then disable sorting by size:
 
 ```groovy
 task printSignature(type: ru.vyarus.gradle.plugin.animalsniffer.info.SignatureInfoTask) {
-    signature = animalsnifferResourcesMain.outputs.files
+    signature = animalsnifferCacheMain.outputFiles
     depth = 2
     sortBySize = false
 }
@@ -80,7 +80,7 @@ animalsnifferSignature {
 }
 
 task printSignature(type: ru.vyarus.gradle.plugin.animalsniffer.info.SignatureInfoTask) {
-    signature = tasks.animalsnifferSignature.outputs.files
+    signature = tasks.animalsnifferSignature.outputFiles
     depth = 1
 }
 ```
@@ -95,13 +95,13 @@ animalsniffer {
 }
 
 task printSignature(type: ru.vyarus.gradle.plugin.animalsniffer.info.SignatureInfoTask) {
-    signature = animalsnifferCacheMain.outputs.files
+    signature = animalsnifferCacheMain.outputFiles
     depth = 2
     sortBySize = false
 }
 ```
 
-When multiple signatures used for check, multiple infos will be printed:
+When multiple signatures used for the check, multiple info messages will be printed:
 
 ```groovy
 dependencies {
