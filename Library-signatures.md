@@ -26,7 +26,7 @@ task sig(type: ru.vyarus.gradle.plugin.animalsniffer.signature.BuildSignatureTas
 
 animalsniffer {
     // use generated signature instead of configuration
-    signatures = sig.outputs.files
+    signatures = sig.outputFiles
     excludeJars 'slf4j-*'
 }                        
 
@@ -90,7 +90,7 @@ task sig(type: ru.vyarus.gradle.plugin.animalsniffer.signature.BuildSignatureTas
 
 animalsniffer {
     // using both signatures for check
-    signatures = files(configurations.signature, sig.outputs.files)
+    signatures = files(configurations.signature, sig.outputFiles)
     excludeJars 'slf4j-*'
     cache {
         enabled = true
@@ -188,8 +188,10 @@ Use [project.files()](https://docs.gradle.org/current/javadoc/org/gradle/api/Pro
 
 ```groovy
 animalsniffer {
-    signatures = files(configurations.signature, sig.outputs.files)
+    signatures = files(configurations.signature, sig.outputFiles)
 }
 ```
 
-Note that working with FileCollection allows evaluating files lazily. In the example above, `sig.outputs.files` files does not exist in the configuration time, but as it's a lazy collection, files being resolved corectly. Moreover using outputs puts implicit depdendecy on task. `project.files()` preserve laziness when merging multiple collections.
+Note that working with FileCollection allows evaluating files lazily. In the example above, `sig.outputFiles` files do not exist in the configuration time, but as it's a lazy collection, files being resolved correctly. Moreover using this method puts implicit depdendency on task. `project.files()` preserve laziness when merging multiple collections.
+
+NOTE: do not rely on task outputs, because build task declares only output directory and task.outputs.file will contain ONLY directory itself. Special task.outputFiles method should be used.
