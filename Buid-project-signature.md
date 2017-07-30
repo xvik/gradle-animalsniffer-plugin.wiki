@@ -13,7 +13,7 @@ animalsnifferSignature {
 
 Now, `animalsnifferSignature` task may be called to generate a signature for all your project classes.
 
-By default, signature is generated in `build/animalsniffer/${project.name}.sig`
+By default, signature is generated in `build/animalsniffer/signature/${project.name}.sig`
 (to be compliant with usual artifacts naming).
 
 The signature may be generated from any combinations of:
@@ -76,7 +76,7 @@ animalsnifferSignature {
 }
 ```
 
-Resulted signature will contain only classes in included package and subpackages.
+Resulted signature will contain only classes in included package and sub packages.
 
 Both methods may be called multiple times. Multiple packages may be configured at once:
 
