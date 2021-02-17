@@ -27,13 +27,13 @@ For example:
 ```groovy
  dependencies {
     signature 'org.codehaus.mojo.signature:java16-sun:1.0@signature'
-    compile 'junit:junit:4.12'
-    compile "org.codehaus.mojo:animal-sniffer-annotations:1.14"
+    implementation 'junit:junit:4.12'
+    implementation "org.codehaus.mojo:animal-sniffer-annotations:1.14"
 }
 
 animalsnifferSignature {
     files sourceSets.main.output
-    files configurations.compile
+    files configurations.compileClasspath
 
     signatures configurations.signature
 }
@@ -110,7 +110,7 @@ You may not use configuration and configure build signature task manually:
 ```groovy
 task sig(type: ru.vyarus.gradle.plugin.animalsniffer.signature.BuildSignatureTask) {
     files sourceSets.main.output
-    files configurations.compile
+    files configurations.compileClasspath
 }
 ```
 
