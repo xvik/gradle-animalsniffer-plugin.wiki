@@ -35,7 +35,7 @@ dependencies {
     // this signature is used only to build custom signature, but not in check directly
     signature 'org.codehaus.mojo.signature:java16-sun:1.0@signature'
     // dependency that must to be excluded to be able to check with newly generated signature
-    compile 'org.slf4j:slf4j-api:1.7.25'
+    implementation 'org.slf4j:slf4j-api:1.7.25'
                 
     // configuration used only to build signature
     newsig 'org.slf4j:slf4j-api:1.5.3'
@@ -104,7 +104,7 @@ repositories { mavenCentral()}
 dependencies {
     signature 'org.codehaus.mojo.signature:java16-sun:1.0@signature'
     // dependency that must to be excluded to be able to check with newly generated signatire
-    compile 'org.slf4j:slf4j-api:1.7.25'
+    implementation 'org.slf4j:slf4j-api:1.7.25'
     
     // configuration used only to build signature
     newsig 'org.slf4j:slf4j-api:1.5.3'
@@ -133,7 +133,7 @@ dependencies {
     // note this is not real, but just to show the idea - all signatures confiugred in one place
     signature 'org.slf4j:slf4j-api:1.5.3@signature'
 
-    compile 'org.slf4j:slf4j-api:1.7.25'
+    implementation 'org.slf4j:slf4j-api:1.7.25'
 }
 ```
 
