@@ -142,6 +142,7 @@ task printSignature(type: ru.vyarus.gradle.plugin.animalsniffer.info.SignatureIn
 | include | Packages to include | include 'some.package.*', 'some.other.*' |
 | exclude | Packages to exclude | exclude 'some.package.*', 'some.other.*' |
 | outputName | Output signature file name. By default, project name is used. '.sig' extension added when no extenion specified | outputName = 'myName.sig' |
+| debug          | Log animalsniffer configuration (useful in case of configuration problems)                                                                                        | false                                           |
 
 `files` and `signatures` are optional, but at least anything must be declared to build signature from.
 `files` and `signatures`  accept everything that [Project.files()](https://docs.gradle.org/current/javadoc/org/gradle/api/Project.html#files(java.lang.Object...)) will accept
